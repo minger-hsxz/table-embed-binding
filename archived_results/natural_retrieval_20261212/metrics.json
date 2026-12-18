@@ -1,0 +1,101 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "max_length": 4096,
+  "sources": {
+    "TCR-Bench": [
+      "<TCRAG>/TCRAG_Tables.json",
+      "<TCRAG>/table_data/RAG_pool/TCRAG_8k",
+      "TCRAG_Questions.json"
+    ],
+    "Real-TCR": [
+      "real_data/Real_TCR_Tables.json",
+      "real_data/Real_TCR_Tables",
+      "real_data/Real_TCR_Questions2.json"
+    ]
+  },
+  "coverage": {
+    "TCR-Bench": {
+      "tables": 637,
+      "questions": 209,
+      "truncated_tables": 361,
+      "questions_with_truncated_gold": 139
+    },
+    "Real-TCR": {
+      "tables": 217,
+      "questions": 77,
+      "truncated_tables": 187,
+      "questions_with_truncated_gold": 68
+    }
+  },
+  "runs": {
+    "frozen": {
+      "adapter": null,
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.0861244019138756,
+          "GR@1": 0.37799043062200954,
+          "DS@1": 0.2278481012658228,
+          "R@5": 0.215311004784689
+        },
+        "Real-TCR": {
+          "R@1": 0.03896103896103896,
+          "GR@1": 0.12987012987012986,
+          "DS@1": 0.30000000000000004,
+          "R@5": 0.09090909090909091
+        }
+      }
+    },
+    "nq_small": {
+      "adapter": "adapters_or_results/qwen3_nq_pilot_fp32_20261212/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.05263157894736842,
+          "GR@1": 0.31100478468899523,
+          "DS@1": 0.1692307692307692,
+          "R@5": 0.19617224880382775
+        },
+        "Real-TCR": {
+          "R@1": 0.025974025974025976,
+          "GR@1": 0.15584415584415584,
+          "DS@1": 0.16666666666666669,
+          "R@5": 0.03896103896103896
+        }
+      }
+    },
+    "spider_bird_16": {
+      "adapter": "adapters_or_results/spider_bird_train_20261212/rows_16/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.0861244019138756,
+          "GR@1": 0.3827751196172249,
+          "DS@1": 0.225,
+          "R@5": 0.22488038277511962
+        },
+        "Real-TCR": {
+          "R@1": 0.03896103896103896,
+          "GR@1": 0.12987012987012986,
+          "DS@1": 0.30000000000000004,
+          "R@5": 0.06493506493506493
+        }
+      }
+    },
+    "spider_bird_64_128": {
+      "adapter": "adapters_or_results/spider_bird_train_20261212/rows_64_128/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.09090909090909091,
+          "GR@1": 0.3827751196172249,
+          "DS@1": 0.23750000000000002,
+          "R@5": 0.22966507177033493
+        },
+        "Real-TCR": {
+          "R@1": 0.05194805194805195,
+          "GR@1": 0.12987012987012986,
+          "DS@1": 0.4000000000000001,
+          "R@5": 0.09090909090909091
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 548.6602039419813
+}

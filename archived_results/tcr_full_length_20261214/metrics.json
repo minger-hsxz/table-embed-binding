@@ -1,0 +1,69 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "max_length": {
+    "TCR-Bench": null
+  },
+  "sources": {
+    "TCR-Bench": [
+      "<TCRAG>/TCRAG_Tables.json",
+      "<TCRAG>/table_data/RAG_pool/TCRAG_8k",
+      "TCRAG_Questions.json"
+    ]
+  },
+  "coverage": {
+    "TCR-Bench": {
+      "tables": 637,
+      "questions": 209,
+      "longest_table_tokens": 7309,
+      "truncated_tables": 0,
+      "questions_with_truncated_gold": 0
+    }
+  },
+  "runs": {
+    "frozen": {
+      "adapter": null,
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.18660287081339713,
+          "GR@1": 0.6650717703349283,
+          "DS@1": 0.2805755395683453,
+          "R@5": 0.583732057416268
+        }
+      }
+    },
+    "nq_small": {
+      "adapter": "adapters_or_results/qwen3_nq_pilot_fp32_20261212/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.14832535885167464,
+          "GR@1": 0.5263157894736842,
+          "DS@1": 0.2818181818181818,
+          "R@5": 0.49282296650717705
+        }
+      }
+    },
+    "spider_bird_16": {
+      "adapter": "adapters_or_results/spider_bird_train_20261212/rows_16/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.19617224880382775,
+          "GR@1": 0.6794258373205742,
+          "DS@1": 0.2887323943661972,
+          "R@5": 0.5789473684210527
+        }
+      }
+    },
+    "spider_bird_64_128": {
+      "adapter": "adapters_or_results/spider_bird_train_20261212/rows_64_128/joint/joint",
+      "benchmarks": {
+        "TCR-Bench": {
+          "R@1": 0.19138755980861244,
+          "GR@1": 0.6746411483253588,
+          "DS@1": 0.28368794326241137,
+          "R@5": 0.5885167464114832
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 627.7124203760177
+}

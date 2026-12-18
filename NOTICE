@@ -1,0 +1,36 @@
+table-embed-binding — preliminary research package
+==================================================
+
+This release is an early idea plus preliminary experiments. It should not be
+cited or described as a complete method or a validated training recipe.
+
+Upstream data used to *derive* the released pilot JSON files:
+
+1. NQ-Tables / Natural Questions table exports
+   - Used only to build counterfactual short-window binding pairs in
+     `data/nq_binding_pilot.json`.
+   - Obtain the original corpus from the NQ-Tables / Natural Questions
+     distributors and follow their terms.
+
+2. Spider
+   - Yale Spider Text-to-SQL benchmark (typically CC BY-SA 4.0).
+   - Used to derive length-controlled panels in
+     `data/spider_bird_length_*.json`.
+
+3. BIRD
+   - BIRD Text-to-SQL benchmark.
+   - Same role as Spider above; follow the official BIRD license/terms.
+
+4. Qwen3-Embedding-0.6B
+   - Base encoder used for the LoRA pilots.
+   - Model weights are NOT redistributed here; download from Hugging Face
+     (`Qwen/Qwen3-Embedding-0.6B`) under the model license.
+
+5. TCR-Bench / Real-TCR
+   - Used only in optional natural-question probes recorded under
+     `archived_results/`. Benchmark assets are NOT redistributed in this
+     package.
+   - Open release: https://github.com/minger-hsxz/TCR-Bench-Open
+
+The adapters under `adapters/` are small LoRA deltas trained in December 2026
+pilots for reproducibility of those preliminary runs only.
